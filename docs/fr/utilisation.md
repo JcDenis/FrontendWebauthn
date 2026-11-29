@@ -21,7 +21,7 @@ Le plugin n'a aucun réglage et pas de page d'administration.
 
 ## Afficher le lien de connexion
 
-Dans **Gadgets**, ajoutez le gadget « Session publique » de FrontendSession. Quand un visiteur n'est pas connecté, le gadget affiche, sous le formulaire, le lien **Se connecter avec une clé d'accès**.
+Dans **Widgets**, ajoutez le widget « Session publique » de FrontendSession. Quand un visiteur n'est pas connecté, le widget affiche, sous le formulaire, le lien **Se connecter avec une clé d'accès**.
 
 ![Gadget public](img/widget-public.png)
 
@@ -33,13 +33,15 @@ Le visiteur se connecte d'abord avec son identifiant et son mot de passe. Sur la
 
 ![Aucune clé](img/aucune-cle.png)
 
-Il clique sur **Enregistrer une nouvelle clé**, saisit un nom pour la clé dans la fenêtre qui s'ouvre, puis valide avec son appareil. La clé apparaît dans la liste avec sa date d'enregistrement.
+Il saisit son mot de passe dans le champ **Votre mot de passe**, clique sur **Enregistrer une nouvelle clé**, saisit un nom pour la clé dans la fenêtre qui s'ouvre, puis valide avec son appareil. La clé apparaît dans la liste avec sa date d'enregistrement.
+
+Le mot de passe est demandé pour qu'une session volée ne suffise pas à ajouter une clé au compte.
 
 ![Clé enregistrée](img/cle-enregistree.png)
 
 ## Se connecter avec une clé
 
-Un visiteur déconnecté clique sur **Se connecter avec une clé d'accès** dans le gadget ou sur la page de connexion, puis valide avec son appareil. Il n'a pas à saisir d'identifiant : la clé suffit. La page se recharge et il est connecté.
+Un visiteur déconnecté clique sur **Se connecter avec une clé d'accès** dans le widget ou sur la page de connexion, puis valide avec son appareil. Il n'a pas à saisir d'identifiant : la clé suffit. La page se recharge et il est connecté.
 
 ![Connecté par clé](img/connecte-par-cle.png)
 
@@ -52,3 +54,5 @@ Dans la rubrique « Clés d'authentification », cliquez sur **Supprimer** en fa
 ## Bon à savoir
 
 * Un même appareil ne peut généralement pas enregistrer deux clés pour le même compte : le message « Cet appareil a déjà une clé pour ce compte. » s'affiche.
+* Les clés enregistrées sur le blog ne servent qu'au blog : elles ne permettent pas de se connecter à l'administration, qui a ses propres clés.
+* Depuis la version 0.7, les clés du blog sont rangées à part de celles de l'administration. La mise à jour vers la version 0.7 supprime toutes les clés d'accès déjà enregistrées (blog et administration), car elles ne pouvaient pas être distinguées : chacun doit enregistrer à nouveau ses clés.
