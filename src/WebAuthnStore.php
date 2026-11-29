@@ -36,6 +36,21 @@ class WebAuthnStore extends Store
     public const PASSKEY_PROVIDERS_FILE = 'webauthnpasskeyproviders.json';
 
     /**
+     * Credential type of frontend passkeys.
+     *
+     * Frontend passkeys are kept apart from backend ones (type "webauthn"),
+     * a passkey registered on frontend must not allow to sign in backend.
+     *
+     * @var     string  CREDENTIAL_TYPE
+     */
+    public const CREDENTIAL_TYPE = 'webauthn_frontend';
+
+    public function getType(): string
+    {
+        return static::CREDENTIAL_TYPE;
+    }
+
+    /**
      * Load services from container.
      *
      * @param   ByteBufferInterface     $buffer         The byte buffer interface
@@ -99,8 +114,8 @@ class WebAuthnStore extends Store
         if (!$rs->isEmpty()) {
             while ($rs->fetch()) {
                 $credential = $this->credential->newFromArray($this->decodeData($rs->getAllData()));
-                // credential relying party ID must be a subdomain of current domain
-                if (str_ends_with($this->rp->id(), $this->credential->rpId())) {
+                // credential relying party ID must be current domain or one of its parent domains
+                if ($credential->rpId() !== '' && ($this->rp->id() === $credential->rpId() || str_ends_with($this->rp->id(), '.' . $credential->rpId()))) {
                     $data[] = $credential;
                 }
             }
