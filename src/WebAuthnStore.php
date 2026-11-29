@@ -101,6 +101,9 @@ class WebAuthnStore extends Store
         App::credential()->setCredential($this->getUser()->id(), $cur);
     }
 
+    /**
+     * @return \Dotclear\Interface\Helper\WebAuthn\Data\CredentialInterface[]
+     */
     public function getCredentials(string $credential_id = '', string $user_id = ''): array
     {
         $data   = [];
