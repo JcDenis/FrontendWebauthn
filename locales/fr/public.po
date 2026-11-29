@@ -63,3 +63,12 @@ msgstr "Clé d'accès inconnue."
 
 msgid "Passkeys can not be used on a blog served from an IP address, it needs a domain name."
 msgstr "Les clés d'accès ne fonctionnent pas sur un blog servi par une adresse IP, il faut un nom de domaine."
+
+msgid "Your password:"
+msgstr "Votre mot de passe :"
+
+msgid "Password verification failed."
+msgstr "La vérification du mot de passe a échoué."
+
+msgid "Enter your password to register a new key."
+msgstr "Saisissez votre mot de passe pour enregistrer une nouvelle clé."

@@ -25,3 +25,6 @@ L10n::$locales['Enter key name:'] = 'Nom de la clé :';
 L10n::$locales['This device already has a key for this account.'] = 'Cet appareil a déjà une clé pour ce compte.';
 L10n::$locales['Unknown passkey.'] = 'Clé d\'accès inconnue.';
 L10n::$locales['Passkeys can not be used on a blog served from an IP address, it needs a domain name.'] = 'Les clés d\'accès ne fonctionnent pas sur un blog servi par une adresse IP, il faut un nom de domaine.';
+L10n::$locales['Your password:'] = 'Votre mot de passe :';
+L10n::$locales['Password verification failed.'] = 'La vérification du mot de passe a échoué.';
+L10n::$locales['Enter your password to register a new key.'] = 'Saisissez votre mot de passe pour enregistrer une nouvelle clé.';

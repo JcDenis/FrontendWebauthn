@@ -7,7 +7,7 @@ namespace Dotclear\Plugin\FrontendWebauthn;
 use ArrayObject;
 use Dotclear\App;
 use Dotclear\Helper\Date;
-use Dotclear\Helper\Html\Form\{ Div, Hidden, Li, Link, Submit, Text, Timestamp, Ul };
+use Dotclear\Helper\Html\Form\{ Div, Hidden, Label, Li, Link, Password, Submit, Text, Timestamp, Ul };
 use Dotclear\Helper\Html\Html;
 use Dotclear\Helper\Network\Http;
 use Dotclear\Plugin\FrontendSession\{ FrontendSession, FrontendSessionProfil, FrontendUrl };
@@ -34,6 +34,7 @@ class FrontendBehaviors
             'err'    => __('Failed to authenticate with passkey'),
             'label'  => __('Enter key name:'),
             'exists' => __('This device already has a key for this account.'),
+            'pwd'    => __('Enter your password to register a new key.'),
         ]);
     }
 
@@ -85,6 +86,19 @@ class FrontendBehaviors
         return is_string($host) && filter_var(trim($host, '[]'), FILTER_VALIDATE_IP) === false;
     }
 
+    /**
+     * Check if current user can register a new key.
+     *
+     * User must be signed in and give its password,
+     * a stolen session must not be enough to add a key.
+     */
+    private static function canRegister(): bool
+    {
+        $password = isset($_POST['password']) && is_string($_POST['password']) ? $_POST['password'] : '';
+
+        return App::auth()->userID() !== '' && $password !== '' && App::auth()->checkPassword($password);
+    }
+
     public static function FrontendSessionProfil(FrontendSessionProfil $profil): void
     {
         if (App::auth()->userID() == '') {
@@ -130,6 +144,13 @@ class FrontendBehaviors
         $items[] = (new Li())
             ->class('webauthn_register')
             ->items([
+                // Current password is required to register a new key
+                (new Password([My::id() . 'password']))
+                    ->size(20)
+                    ->maxlength(255)
+                    ->value('')
+                    ->autocomplete('current-password')
+                    ->label(new Label(__('Your password:'), Label::OL_TF)),
                 (new Link([My::id() . '_submit', My::id() . 'submit_page']))
                     ->text(__('Register a new key'))
                     ->href($url),
@@ -197,6 +218,15 @@ class FrontendBehaviors
 
                 // from js
                 case 'prepareRegistration':
+                    if (!self::canRegister()) {
+                        $json = [
+                            'message'   => __('Password verification failed.'),
+                            'arguments' => [],
+                        ];
+
+                        break;
+                    }
+
                     $json = [
                         'message'   => 'ok',
                         'arguments' => $webauthn->prepareCreate(),
@@ -206,6 +236,14 @@ class FrontendBehaviors
 
                 // from js
                 case 'processRegistration':
+                    if (!self::canRegister()) {
+                        $json = [
+                            'message'   => __('Password verification failed.'),
+                            'arguments' => [],
+                        ];
+
+                        break;
+                    }
 
                     $webauthn->processCreate(
                         $webauthn->store()->decodeValue(isset($_POST['client']) && is_string($_POST['client']) ? $_POST['client'] : ''),

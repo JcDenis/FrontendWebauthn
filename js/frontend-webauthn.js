@@ -86,13 +86,18 @@ dotclear.ready(() => {
 
       prepareRegistration : () => fwHelper.ajax(url, {
         step : "prepareRegistration",
+        password : dotclear.fwData.password,
         FrontendSessionaction : dotclear.fwData.action,
         FrontendSessioncheck : dotclear.fwData.check
       }, async (rsp) => {
         try {
+          rsp = JSON.parse(rsp);
+          if ((rsp.message || 'ko') !== 'ok') {
+            window.alert(rsp.message || dotclear.fwData.err + ' (r0)');
+            return;
+          }
           const passkeyLabel = prompt(dotclear.fwData.label || 'Enter key name:');
           dotclear.fwData.label = passkeyLabel;
-          rsp = JSON.parse(rsp);
           fwHelper.bta(rsp.arguments);
           fwHelper.processRegistration(await navigator.credentials.create(rsp.arguments));
         } catch (e) {
@@ -104,6 +109,7 @@ dotclear.ready(() => {
 
       processRegistration : cred => fwHelper.ajax(url, {
         step : "processRegistration",
+        password : dotclear.fwData.password,
         label:  (dotclear.fwData.label || '').toString(),
         FrontendSessionaction : dotclear.fwData.action,
         FrontendSessioncheck : dotclear.fwData.check,
@@ -132,6 +138,13 @@ dotclear.ready(() => {
       }
 
       if (action === 'register') {
+        // Current password is required to register a new key
+        dotclear.fwData.password = ($('#FrontendWebauthnpassword').val() || '').toString();
+        if (dotclear.fwData.password === '') {
+          window.alert(dotclear.fwData.pwd || 'Enter your password.');
+          $('#FrontendWebauthnpassword').trigger('focus');
+          return;
+        }
         fwHelper.prepareRegistration();
       }
 
