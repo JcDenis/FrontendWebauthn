@@ -1,3 +1,10 @@
+FrontendWebauthn 0.7 - 2026.11.29
+===========================================================
+* [security] Keep frontend passkeys apart from backend ones
+* [security] Require password to register a passkey
+* [docs] Update user guide for passkeys changes
+* [refactor] Apply Rector suggestions
+
 FrontendWebauthn 0.6 - 2026.11.15
 ===========================================================
 * [compat] Require Dotclear 2.40 and FrontendSession 0.45 (sign in page behavior)
