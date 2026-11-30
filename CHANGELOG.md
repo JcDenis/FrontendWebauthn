@@ -1,3 +1,7 @@
+FrontendWebauthn 0.9 - 2026.11.30
+===========================================================
+* [change] Explain how to register a passkey on the blog
+
 FrontendWebauthn 0.8 - 2026.11.30
 ===========================================================
 * [fix] Password field to register a passkey was not found
