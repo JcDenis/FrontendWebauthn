@@ -33,7 +33,7 @@ Le visiteur se connecte d'abord avec son identifiant et son mot de passe. Sur la
 
 ![Aucune clé](img/aucune-cle.png)
 
-Il saisit son mot de passe dans le champ **Votre mot de passe**, clique sur **Enregistrer une nouvelle clé**, saisit un nom pour la clé dans la fenêtre qui s'ouvre, puis valide avec son appareil. La clé apparaît dans la liste avec sa date d'enregistrement.
+Il saisit son mot de passe dans le champ **Votre mot de passe actuel**, clique sur **Enregistrer une nouvelle clé**, saisit un nom pour la clé dans la fenêtre qui s'ouvre, puis valide avec son appareil. La clé apparaît dans la liste avec sa date d'enregistrement.
 
 Le mot de passe est demandé pour qu'une session volée ne suffise pas à ajouter une clé au compte.
 
