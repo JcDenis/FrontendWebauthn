@@ -2,11 +2,11 @@
 <modules xmlns:da="http://dotaddict.org/da/">
   <module id="FrontendWebauthn">
     <name>Frontend Webauthn</name>
-    <version>0.7</version>
-    <date>2026-11-29T22:10:28+00:00</date>
+    <version>0.8</version>
+    <date>2026-11-30T08:14:32+00:00</date>
     <author>Jean-Christian Paul Denis and contributors</author>
     <desc>Use passkey on frontend.</desc>
-    <file>https://github.com/JcDenis/FrontendWebauthn/releases/download/v0.7/plugin-FrontendWebauthn.zip</file>
+    <file>https://github.com/JcDenis/FrontendWebauthn/releases/download/v0.8/plugin-FrontendWebauthn.zip</file>
     <da:dcmin>2.40</da:dcmin>
     <da:details>https://github.com/JcDenis/FrontendWebauthn/blob/master/README.md</da:details>
     <da:support>https://github.com/JcDenis/FrontendWebauthn/issues</da:support>

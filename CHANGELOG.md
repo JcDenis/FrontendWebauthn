@@ -1,3 +1,7 @@
+FrontendWebauthn 0.8 - 2026.11.30
+===========================================================
+* [fix] Password field to register a passkey was not found
+
 FrontendWebauthn 0.7 - 2026.11.29
 ===========================================================
 * [security] Keep frontend passkeys apart from backend ones
