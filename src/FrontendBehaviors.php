@@ -7,7 +7,7 @@ namespace Dotclear\Plugin\FrontendWebauthn;
 use ArrayObject;
 use Dotclear\App;
 use Dotclear\Helper\Date;
-use Dotclear\Helper\Html\Form\{ Div, Hidden, Label, Li, Link, Password, Submit, Text, Timestamp, Ul };
+use Dotclear\Helper\Html\Form\{ Div, Hidden, Label, Li, Link, Para, Password, Submit, Text, Timestamp, Ul };
 use Dotclear\Helper\Html\Html;
 use Dotclear\Helper\Network\Http;
 use Dotclear\Plugin\FrontendSession\{ FrontendSession, FrontendSessionProfil, FrontendUrl };
@@ -141,25 +141,32 @@ class FrontendBehaviors
                 ->text(__('You have no registered key yet.'));
         }
 
-        $items[] = (new Li())
+        // Registering a new key requires current password (see canRegister())
+        $register = (new Div())
             ->class('webauthn_register')
             ->items([
-                // Current password is required to register a new key
-                (new Password([My::id() . 'password', My::id() . 'password']))
-                    ->size(20)
-                    ->maxlength(255)
-                    ->value('')
-                    ->autocomplete('current-password')
-                    ->label(new Label(__('Your password:'), Label::OL_TF)),
-                (new Link([My::id() . '_submit', My::id() . 'submit_page']))
-                    ->text(__('Register a new key'))
-                    ->href($url),
+                (new Text('p', __('To register a new key, enter your current password, then click on "Register a new key" and follow the instructions of your device (PIN, fingerprint, face recognition…).'))),
+                (new Para())
+                    ->items([
+                        (new Password([My::id() . 'password', My::id() . 'password']))
+                            ->size(20)
+                            ->maxlength(255)
+                            ->value('')
+                            ->autocomplete('current-password')
+                            ->label(new Label(__('Your current password:'), Label::OL_TF)),
+                    ]),
+                (new Para())
+                    ->items([
+                        (new Link([My::id() . '_submit', My::id() . 'submit_page']))
+                            ->text(__('Register a new key'))
+                            ->href($url),
+                    ]),
                 (new Hidden('FrontendSessionaction', My::id())),
                 (new Hidden('FrontendSessioncheck', App::nonce()->getNonce())),
                 (new Hidden('step', 'deleteCredential')),
             ]);
 
-        $profil->addAction(My::id(), __('Authentication keys'), [(new Ul())->items($items)]);
+        $profil->addAction(My::id(), __('Authentication keys'), [(new Ul())->items($items), $register]);
     }
 
     public static function FrontendSessionAction(string $action): void
