@@ -145,7 +145,7 @@ class FrontendBehaviors
             ->class('webauthn_register')
             ->items([
                 // Current password is required to register a new key
-                (new Password([My::id() . 'password']))
+                (new Password([My::id() . 'password', My::id() . 'password']))
                     ->size(20)
                     ->maxlength(255)
                     ->value('')
